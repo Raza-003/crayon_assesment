@@ -11,19 +11,19 @@ class ProductListScreen extends StatelessWidget {
       'description': '7.2 litre, high torque, low r/min engine',
       'price': 'Heavy Commercial Vehicle',
       'rating': '4.0',
-      'icon': Icons.local_shipping,
+      'icon': 'images/truck.png',
     },
-  ]; 
+  ];
 
   @override
   Widget build(BuildContext context) {
     const red = Color(0xFFE31837);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F7F7),
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        elevation: 0,
+        elevation: 1,
         title: const Text(
           'Our Products',
           style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
@@ -47,17 +47,21 @@ class ProductListScreen extends StatelessWidget {
           ...products.map((product) {
             return Card(
               color: Colors.white,
-              margin: const EdgeInsets.only(bottom: 14),
-              elevation: 1,
+              margin: const EdgeInsets.only(bottom: 16),
+              elevation: 2,
+              shadowColor: Colors.black12,
+              clipBehavior: Clip.antiAlias,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(16),
+                side: const BorderSide(color: Color(0xFFEEEEEE)),
               ),
               child: InkWell(
-                borderRadius: BorderRadius.circular(14),
                 onTap: () {
-                  if (product['name'] == null ||
-                      product['description'] == null ||
-                      product['rating'] == null) {
+                  final name = product['name']?.toString();
+                  final description = product['description']?.toString();
+                  final rating = product['rating']?.toString();
+
+                  if (name == null || description == null || rating == null) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Product details are missing.'),
@@ -68,71 +72,177 @@ class ProductListScreen extends StatelessWidget {
 
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (_) => ProductDetailsScreen(
-                        productName: product['name'].toString(),
-                        productDescription: product['description'].toString(),
-                        rating: product['rating'].toString(),
+                    PageRouteBuilder(
+                      transitionDuration: const Duration(milliseconds: 180),
+                      reverseTransitionDuration: const Duration(
+                        milliseconds: 150,
                       ),
+                      pageBuilder: (_, animation, secondaryAnimation) =>
+                          ProductDetailsScreen(
+                            productName: name,
+                            productDescription: description,
+                            rating: rating,
+                          ),
+                      transitionsBuilder:
+                          (_, animation, secondaryAnimation, child) {
+                            return FadeTransition(
+                              opacity: animation,
+                              child: SlideTransition(
+                                position:
+                                    Tween<Offset>(
+                                      begin: const Offset(0.04, 0),
+                                      end: Offset.zero,
+                                    ).animate(
+                                      CurvedAnimation(
+                                        parent: animation,
+                                        curve: Curves.easeOut,
+                                      ),
+                                    ),
+                                child: child,
+                              ),
+                            );
+                          },
                     ),
                   );
                 },
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Container(
-                        height: 75,
-                        width: 85,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFFF0F2),
-                          borderRadius: BorderRadius.circular(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Stack(
+                      children: [
+                        Container(
+                          height: 145,
+                          width: double.infinity,
+                          color: const Color(0xFFFFF1F3),
+                          child: Image.asset(
+                            product['icon'].toString(),
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                        child: const Icon(
-                          Icons.local_shipping,
-                          size: 42,
-                          color: red,
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              product['name'],
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                              ),
+                        Positioned(
+                          top: 12,
+                          left: 12,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
                             ),
-                            const SizedBox(height: 5),
-                            Text(
-                              product['description'],
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: const Text(
+                              'FEATURED',
                               style: TextStyle(
-                                color: Colors.grey.shade600,
-                                fontSize: 12,
-                              ),
-                            ),
-                            const SizedBox(height: 7),
-                            Text(
-                              product['price'],
-                              style: const TextStyle(
                                 color: red,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
-                          ],
+                          ),
                         ),
+                        Positioned(
+                          top: 12,
+                          right: 12,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 9,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.star,
+                                  color: Color(0xFF00A651),
+                                  size: 15,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  product['rating'].toString(),
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            product['price'].toString(),
+                            style: const TextStyle(
+                              color: red,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 7),
+                          Text(
+                            product['name'].toString(),
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFF252525),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            product['description'].toString(),
+                            style: TextStyle(
+                              color: Colors.grey.shade600,
+                              fontSize: 12,
+                              height: 1.4,
+                            ),
+                          ),
+                          const SizedBox(height: 15),
+                          const Divider(height: 1),
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.verified_outlined,
+                                color: red,
+                                size: 17,
+                              ),
+                              const SizedBox(width: 7),
+                              const Expanded(
+                                child: Text(
+                                  'Explore vehicle details',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.all(9),
+                                decoration: BoxDecoration(
+                                  color: red,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: const Icon(
+                                  Icons.arrow_forward,
+                                  color: Colors.white,
+                                  size: 17,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
-                      const Icon(
-                        Icons.arrow_forward_ios,
-                        size: 16,
-                        color: Colors.grey,
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             );
