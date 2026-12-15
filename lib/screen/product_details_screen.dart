@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:crayon_assesment/global/colors.dart';
 import 'package:crayon_assesment/screen/test_drive_form.dart';
 import 'package:flutter/material.dart';
@@ -53,21 +55,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       duration: const Duration(milliseconds: 450),
       curve: Curves.easeInOut,
       alignment: 0.05,
-    );
-  }
-
-  // SECTION TITLE
-  Widget _sectionTitle(String title) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 13),
-      child: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 19,
-          fontWeight: FontWeight.w800,
-          color: AppColors.headingColor,
-        ),
-      ),
     );
   }
 
@@ -249,107 +236,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     );
   }
 
-  // PRODUCT BANNER
-
-  Widget _productBanner() {
-    return SizedBox(
-      height: 300,
-      width: double.infinity,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.asset(
-            'images/truck.png',
-            fit: BoxFit.cover,
-            alignment: Alignment.center,
-            errorBuilder: (_, __, ___) {
-              return Container(
-                color: const Color(0xFFE8E8E8),
-                child: const Icon(
-                  Icons.local_shipping,
-                  size: 90,
-                  color: Colors.grey,
-                ),
-              );
-            },
-          ),
-
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.black.withOpacity(0.45),
-                  Colors.transparent,
-                  Colors.black.withOpacity(0.18),
-                ],
-              ),
-            ),
-          ),
-
-          Positioned(
-            top: MediaQuery.of(context).padding.top - 12,
-            left: 16,
-            child: GestureDetector(
-              onTap: () => Navigator.maybePop(context),
-              child: Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(0.25),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.25),
-                      blurRadius: 4,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.chevron_left,
-                  size: 26,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            top: MediaQuery.of(context).padding.top - 6,
-            left: 60,
-            right: 60,
-            child: const Text(
-              'Product Details',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-              ),
-            ),
-          ),
-
-          const Positioned(
-            right: 16,
-            bottom: 35,
-            child: CircleAvatar(
-              radius: 17,
-              backgroundColor: Colors.white,
-              child: Icon(
-                Icons.ios_share_outlined,
-                color: AppColors.headingColor,
-                size: 18,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // PRODUCT TITLE
-
   Widget _productTitle() {
     return Container(
       width: double.infinity,
@@ -414,8 +301,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         ],
       ),
     );
-  } // PRODUCT TABS
+  }
 
+  // PRODUCT TABS
   Widget _productTabs() {
     final tabs = ['Key Highlights', 'Specification', 'E-Brochure', 'Sales pit'];
 
@@ -464,7 +352,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   }
 
   // KEY HIGHLIGHTS
-
   Widget _keyHighlights() {
     return Container(
       key: _highlightsKey,
@@ -472,7 +359,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _sectionTitle('Key Highlights'),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 13),
+            child: Text(
+              'Key Highlights',
+              style: const TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+                color: AppColors.headingColor,
+              ),
+            ),
+          ),
           GridView.count(
             crossAxisCount: 2,
             shrinkWrap: true,
@@ -501,7 +398,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   }
 
   // SPECIFICATIONS
-
   Widget _productSpecifications() {
     return Container(
       key: _specificationKey,
@@ -509,7 +405,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _sectionTitle('Specification'),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 13),
+            child: Text(
+              'Specification',
+              style: const TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+                color: AppColors.headingColor,
+              ),
+            ),
+          ),
           _expandableSection(
             title: 'Dimensions',
             expanded: _showDimensions,
@@ -533,8 +439,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     );
   }
 
-  // MAIN SCREEN
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -545,7 +449,100 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _productBanner(),
+              SizedBox(
+                height: 300,
+                width: double.infinity,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      'images/truck.png',
+                      fit: BoxFit.cover,
+                      alignment: Alignment.center,
+                      errorBuilder: (_, _, _) {
+                        return Container(
+                          color: const Color(0xFFE8E8E8),
+                          child: const Icon(
+                            Icons.local_shipping,
+                            size: 90,
+                            color: Colors.grey,
+                          ),
+                        );
+                      },
+                    ),
+
+                    Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.black.withOpacity(0.45),
+                            Colors.transparent,
+                            Colors.black.withOpacity(0.18),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    Positioned(
+                      top: MediaQuery.of(context).padding.top - 12,
+                      left: 16,
+                      child: GestureDetector(
+                        onTap: () => Navigator.maybePop(context),
+                        child: Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withOpacity(0.25),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.25),
+                                blurRadius: 4,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: const Icon(
+                            Icons.chevron_left,
+                            size: 26,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: MediaQuery.of(context).padding.top - 6,
+                      left: 60,
+                      right: 60,
+                      child: const Text(
+                        'Product Details',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+
+                    const Positioned(
+                      right: 16,
+                      bottom: 35,
+                      child: CircleAvatar(
+                        radius: 17,
+                        backgroundColor: Colors.white,
+                        child: Icon(
+                          Icons.ios_share_outlined,
+                          color: AppColors.headingColor,
+                          size: 18,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               Transform.translate(
                 offset: const Offset(
                   0,

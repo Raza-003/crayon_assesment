@@ -1,3 +1,4 @@
+import 'package:crayon_assesment/global/colors.dart';
 import 'package:flutter/material.dart';
 
 import 'product_details_screen.dart';
@@ -17,16 +18,17 @@ class ProductListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const red = Color(0xFFE31837);
-
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.whiteColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.whiteColor,
         elevation: 1,
         title: const Text(
           'Our Products',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: AppColors.blackColor,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         centerTitle: true,
       ),
@@ -72,36 +74,12 @@ class ProductListScreen extends StatelessWidget {
 
                   Navigator.push(
                     context,
-                    PageRouteBuilder(
-                      transitionDuration: const Duration(milliseconds: 180),
-                      reverseTransitionDuration: const Duration(
-                        milliseconds: 150,
+                    MaterialPageRoute(
+                      builder: (context) => ProductDetailsScreen(
+                        productName: name,
+                        productDescription: description,
+                        rating: rating,
                       ),
-                      pageBuilder: (_, animation, secondaryAnimation) =>
-                          ProductDetailsScreen(
-                            productName: name,
-                            productDescription: description,
-                            rating: rating,
-                          ),
-                      transitionsBuilder:
-                          (_, animation, secondaryAnimation, child) {
-                            return FadeTransition(
-                              opacity: animation,
-                              child: SlideTransition(
-                                position:
-                                    Tween<Offset>(
-                                      begin: const Offset(0.04, 0),
-                                      end: Offset.zero,
-                                    ).animate(
-                                      CurvedAnimation(
-                                        parent: animation,
-                                        curve: Curves.easeOut,
-                                      ),
-                                    ),
-                                child: child,
-                              ),
-                            );
-                          },
                     ),
                   );
                 },
@@ -134,7 +112,7 @@ class ProductListScreen extends StatelessWidget {
                             child: const Text(
                               'FEATURED',
                               style: TextStyle(
-                                color: red,
+                                color: AppColors.primaryRed,
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -182,7 +160,7 @@ class ProductListScreen extends StatelessWidget {
                           Text(
                             product['price'].toString(),
                             style: const TextStyle(
-                              color: red,
+                              color: AppColors.primaryRed,
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                             ),
@@ -212,7 +190,7 @@ class ProductListScreen extends StatelessWidget {
                             children: [
                               const Icon(
                                 Icons.verified_outlined,
-                                color: red,
+                                color: AppColors.primaryRed,
                                 size: 17,
                               ),
                               const SizedBox(width: 7),
@@ -228,7 +206,7 @@ class ProductListScreen extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.all(9),
                                 decoration: BoxDecoration(
-                                  color: red,
+                                  color: AppColors.primaryRed,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: const Icon(

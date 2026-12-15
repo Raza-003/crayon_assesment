@@ -1,3 +1,4 @@
+import 'package:crayon_assesment/global/colors.dart';
 import 'package:crayon_assesment/screen/product_list_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -14,8 +15,8 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Crayon Assessment',
       theme: ThemeData(
-        primaryColor: const Color(0xFFE31837),
-        scaffoldBackgroundColor: Colors.white,
+        primaryColor: AppColors.primaryRed,
+        scaffoldBackgroundColor: AppColors.whiteColor,
         useMaterial3: true,
       ),
       home: const ProductListScreen(),

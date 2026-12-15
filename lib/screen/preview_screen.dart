@@ -1,7 +1,6 @@
 import 'package:crayon_assesment/model/test_drive_model.dart';
 import 'package:flutter/material.dart';
 
-
 class PreviewScreen extends StatelessWidget {
   final TestDriveModel data;
 
@@ -95,6 +94,7 @@ class PreviewScreen extends StatelessWidget {
                 child: const Text('Back to Product'),
               ),
             ),
+            SizedBox(height: 30),
           ],
         ),
       ),
