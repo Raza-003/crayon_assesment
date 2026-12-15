@@ -24,10 +24,41 @@ The application provides a simple vehicle browsing and test drive booking flow. 
 
 ## Requirements
 
-- Flutter SDK
-- Dart SDK
+- Flutter SDK 3.47.9 (Stable)
+- Dart SDK 3.13.7
 - Android Studio or VS Code
+- Android SDK
 - Android device or emulator
+
+## Flutter SDK Setup
+
+This project uses Flutter **3.47.9 (Stable)**.
+
+1. Download the Flutter SDK from the official Flutter website:
+
+   https://docs.flutter.dev/install
+
+2. Download the Flutter 3.47.9 stable SDK and extract it to a suitable location on your system.
+
+3. Add the Flutter SDK's `bin` directory to your system PATH.
+
+   Example on Windows:
+
+   `C:\src\flutter\bin`
+
+4. Open a new terminal and verify the installation:
+
+```bash
+flutter --version
+```
+
+5. Check your Flutter development environment:
+
+```bash
+flutter doctor
+```
+
+6. Install Android Studio and configure the Android SDK if you plan to run the application on Android.
 
 ## How to Run
 
@@ -41,7 +72,13 @@ flutter pub get
 ```
 
 5. Connect an Android device or start an emulator.
-6. Run the application:
+6. Check connected devices:
+
+```bash
+flutter devices
+```
+
+7. Run the application:
 
 ```bash
 flutter run
