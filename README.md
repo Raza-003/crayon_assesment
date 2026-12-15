@@ -6,7 +6,7 @@ This project was developed as part of the Flutter Developer assessment for Crayo
 
 The application provides a simple vehicle browsing and test drive booking flow. It consists of three main screens:
 
-1. **Vehicle List Screen** – Displays the available vehicles.
+1. **Product List Screen** – Displays the available vehicles.
 2. **Product Details Screen** – Displays vehicle information, highlights, specifications and the test drive booking form.
 3. **Preview Screen** – Displays the submitted booking details along with the current device location.
 
@@ -76,7 +76,7 @@ lib/
 ├── service/
 │   └── location_service.dart
 ├── screens/
-│   ├── vehicle_list_screen.dart
+│   ├── product_list_screen.dart
 │   ├── product_details_screen.dart
 │   └── preview_screen.dart
 └── widgets/
