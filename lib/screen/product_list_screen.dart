@@ -19,9 +19,9 @@ class ProductListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.whiteColor,
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: AppColors.whiteColor,
+        backgroundColor: Colors.white,
         elevation: 1,
         title: const Text(
           'Our Products',
