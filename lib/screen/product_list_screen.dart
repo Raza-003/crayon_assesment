@@ -210,7 +210,7 @@ class ProductListScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: const Icon(
-                                  Icons.arrow_forward,
+                                  Icons.arrow_forward_ios,
                                   color: Colors.white,
                                   size: 17,
                                 ),

@@ -464,7 +464,7 @@ class _TestDriveFormState extends State<TestDriveForm> {
                             ),
                           ),
                           SizedBox(width: 9),
-                          Icon(Icons.arrow_forward, size: 17),
+                          Icon(Icons.arrow_forward_ios, size: 17),
                         ],
                       ),
               ),
@@ -475,7 +475,7 @@ class _TestDriveFormState extends State<TestDriveForm> {
             const Center(
               child: Text.rich(
                 TextSpan(
-                  style: TextStyle(color: Colors.white, fontSize: 14),
+                  style: TextStyle(color: Colors.white, fontSize: 15),
                   children: [
                     TextSpan(text: 'Or call us at '),
                     TextSpan(
