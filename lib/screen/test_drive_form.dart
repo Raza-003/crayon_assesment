@@ -260,9 +260,9 @@ class _TestDriveFormState extends State<TestDriveForm> {
         const Text(
           'Preferred Date',
           style: TextStyle(
-            color: Colors.white,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
+            color: Colors.white,
           ),
         ),
         const SizedBox(height: 6),
@@ -312,9 +312,9 @@ class _TestDriveFormState extends State<TestDriveForm> {
         const Text(
           'Attach Image',
           style: TextStyle(
-            color: Colors.white,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
+            color: Colors.white,
           ),
         ),
         const SizedBox(height: 7),
@@ -475,7 +475,7 @@ class _TestDriveFormState extends State<TestDriveForm> {
             const Center(
               child: Text.rich(
                 TextSpan(
-                  style: TextStyle(color: Colors.white, fontSize: 12),
+                  style: TextStyle(color: Colors.white, fontSize: 14),
                   children: [
                     TextSpan(text: 'Or call us at '),
                     TextSpan(
@@ -499,9 +499,9 @@ class _TestDriveFormState extends State<TestDriveForm> {
         const Text(
           'Nearest Location',
           style: TextStyle(
-            color: Colors.white,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
+            color: Colors.white,
           ),
         ),
         const SizedBox(height: 6),

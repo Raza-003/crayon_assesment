@@ -234,37 +234,34 @@ Explore more details and book your test drive!
         ),
       ),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: Color(0xffF9F9F9),
+          color: Color(0xfff8f8f8),
           borderRadius: BorderRadius.circular(14.5),
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: AppColors.secondaryColor, size: 23),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: AppColors.secondaryColor,
-                    ),
+            Row(
+              children: [
+                Icon(icon, color: AppColors.secondaryColor, size: 23),
+                const SizedBox(width: 5),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.secondaryColor,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    value,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.headingColor,
-                    ),
-                  ),
-                ],
+                ),
+              ],
+            ),
+            SizedBox(height: 5),
+            Text(
+              value,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: Colors.black,
               ),
             ),
           ],
@@ -284,14 +281,14 @@ Explore more details and book your test drive!
             title,
             style: const TextStyle(
               color: AppColors.secondaryColor,
-              fontSize: 11,
+              fontSize: 13,
             ),
           ),
           const SizedBox(height: 5),
           Text(
             value,
             style: const TextStyle(
-              fontSize: 14,
+              fontSize: 16,
               fontWeight: FontWeight.w700,
               color: AppColors.headingColor,
             ),
@@ -364,10 +361,10 @@ Explore more details and book your test drive!
                   Expanded(
                     child: Text(
                       title,
-                      style: const TextStyle(
-                        fontSize: 14,
+                      style: TextStyle(
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.headingColor,
+                        color: expanded ? AppColors.headingColor : Colors.black,
                       ),
                     ),
                   ),
@@ -406,7 +403,7 @@ Explore more details and book your test drive!
           bottomRight: Radius.circular(20),
         ),
       ),
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
+      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
       // color: Colors.white,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -418,18 +415,15 @@ Explore more details and book your test drive!
                 Text(
                   widget.productName,
                   style: const TextStyle(
-                    fontSize: 24,
+                    fontSize: 22,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.headingColor,
+                    color: Colors.black,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   widget.productDescription,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    color: AppColors.headingColor,
-                  ),
+                  style: const TextStyle(fontSize: 16, color: Colors.black),
                 ),
               ],
             ),
@@ -442,10 +436,10 @@ Explore more details and book your test drive!
                 width: 20,
                 height: 20,
                 decoration: const BoxDecoration(
-                  color: Color(0xFF00A651),
+                  color: Colors.lightGreen,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.star, color: Colors.white, size: 12),
+                child: const Icon(Icons.star, color: Colors.white, size: 14),
               ),
               const SizedBox(width: 5),
               Text(
@@ -463,45 +457,56 @@ Explore more details and book your test drive!
     );
   }
 
-  // PRODUCT TABS
   Widget _productTabs() {
     final tabs = ['Key Highlights', 'Specification', 'E-Brochure', 'Sales pit'];
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 6),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: List.generate(tabs.length, (index) {
           final active = _selectedTab == index;
 
-          return InkWell(
-            onTap: () {
-              setState(() => _selectedTab = index);
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: InkWell(
+              onTap: () {
+                setState(() => _selectedTab = index);
 
-              if (index == 0) {
-                _scrollToSection(_highlightsKey);
-              } else if (index == 1) {
-                _scrollToSection(_specificationKey);
-              } else {
-                _showMessage('${tabs[index]} information is not available.');
-              }
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 12),
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(
-                    color: active ? AppColors.primaryRed : Colors.transparent,
-                    width: 2,
+                if (index == 0) {
+                  _scrollToSection(_highlightsKey);
+                } else if (index == 1) {
+                  _scrollToSection(_specificationKey);
+                } else {
+                  _showMessage('${tabs[index]} information is not available.');
+                }
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 12,
+                  horizontal: 4,
+                ),
+                alignment: Alignment.centerLeft,
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      color: active ? AppColors.primaryRed : Colors.transparent,
+                      width: 2,
+                    ),
                   ),
                 ),
-              ),
-              child: Text(
-                tabs[index],
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: active ? FontWeight.w500 : FontWeight.w700,
-                  color: active ? AppColors.primaryRed : AppColors.headingColor,
+                child: Text(
+                  tabs[index],
+                  textAlign: TextAlign.left,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: active ? FontWeight.w500 : FontWeight.w700,
+                    color: active
+                        ? AppColors.primaryRed
+                        : AppColors.headingColor,
+                  ),
                 ),
               ),
             ),
@@ -515,16 +520,16 @@ Explore more details and book your test drive!
   Widget _keyHighlights() {
     return Container(
       key: _highlightsKey,
-      padding: const EdgeInsets.fromLTRB(16, 15, 16, 5),
+      padding: const EdgeInsets.fromLTRB(22, 15, 22, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(bottom: 13),
+            padding: const EdgeInsets.only(bottom: 15),
             child: Text(
               'Key Highlights',
               style: const TextStyle(
-                fontSize: 19,
+                fontSize: 20,
                 fontWeight: FontWeight.w800,
                 color: AppColors.headingColor,
               ),
@@ -534,9 +539,9 @@ Explore more details and book your test drive!
             crossAxisCount: 2,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            childAspectRatio: 2.5,
+            crossAxisSpacing: 14,
+            mainAxisSpacing: 12,
+            childAspectRatio: 2.3,
             children: [
               _highlightCard(
                 Icons.local_gas_station_outlined,
@@ -561,18 +566,18 @@ Explore more details and book your test drive!
   Widget _productSpecifications() {
     return Container(
       key: _specificationKey,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 5),
+      padding: const EdgeInsets.fromLTRB(22, 15, 22, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(bottom: 13),
+            padding: const EdgeInsets.only(bottom: 10),
             child: Text(
               'Specification',
               style: const TextStyle(
-                fontSize: 19,
+                fontSize: 20,
                 fontWeight: FontWeight.w800,
-                color: AppColors.headingColor,
+                color: Colors.black,
               ),
             ),
           ),
