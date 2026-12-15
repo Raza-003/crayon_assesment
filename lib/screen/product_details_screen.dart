@@ -3,6 +3,7 @@
 import 'package:crayon_assesment/global/colors.dart';
 import 'package:crayon_assesment/screen/test_drive_form.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   final String productName;
@@ -30,8 +31,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
   int _selectedTab = 0;
 
-  // COMMON HELPERS
-
   void _showMessage(String message) {
     if (!mounted) return;
 
@@ -55,6 +54,167 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       duration: const Duration(milliseconds: 450),
       curve: Curves.easeInOut,
       alignment: 0.05,
+    );
+  }
+
+  Future<void> _shareProduct() async {
+    final text =
+        '''
+Check out this vehicle!
+
+Vehicle: ${widget.productName}
+
+Description: ${widget.productDescription}
+
+Rating: ${widget.rating}/5
+
+Explore more details and book your test drive!
+''';
+
+    await SharePlus.instance.share(
+      ShareParams(text: text, subject: widget.productName),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        top: true,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 300,
+                width: double.infinity,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      'images/truck.png',
+                      fit: BoxFit.cover,
+                      alignment: Alignment.center,
+                      errorBuilder: (_, _, _) {
+                        return Container(
+                          color: const Color(0xFFE8E8E8),
+                          child: const Icon(
+                            Icons.local_shipping,
+                            size: 90,
+                            color: Colors.grey,
+                          ),
+                        );
+                      },
+                    ),
+
+                    Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.black.withOpacity(0.45),
+                            Colors.transparent,
+                            Colors.black.withOpacity(0.18),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    Positioned(
+                      top: MediaQuery.of(context).padding.top - 12,
+                      left: 16,
+                      child: GestureDetector(
+                        onTap: () => Navigator.maybePop(context),
+                        child: Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withOpacity(0.25),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.25),
+                                blurRadius: 4,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: const Icon(
+                            Icons.chevron_left,
+                            size: 26,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: MediaQuery.of(context).padding.top - 6,
+                      left: 60,
+                      right: 60,
+                      child: const Text(
+                        'Product Details',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+
+                    Positioned(
+                      right: 16,
+                      bottom: 35,
+                      child: CircleAvatar(
+                        radius: 17,
+                        backgroundColor: Colors.white,
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          onPressed: _shareProduct,
+                          icon: const Icon(
+                            Icons.ios_share_outlined,
+                            color: AppColors.headingColor,
+                            size: 18,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Transform.translate(
+                offset: const Offset(
+                  0,
+                  -20,
+                ), // pulls the sheet up over the banner
+                child: Container(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(28),
+                      topRight: Radius.circular(28),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _productTitle(),
+                      const Divider(color: Color(0xFFEEEEEE), height: 0.5),
+                      _productTabs(),
+                      _keyHighlights(),
+                      _productSpecifications(),
+                      const TestDriveForm(),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -178,8 +338,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       ],
     );
   }
-  // EXPANDABLE SECTION
 
+  // EXPANDABLE SECTION
   Widget _expandableSection({
     required String title,
     required bool expanded,
@@ -435,144 +595,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             content: const Text('Lorem ipsum', style: TextStyle(fontSize: 13)),
           ),
         ],
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        top: true,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                height: 300,
-                width: double.infinity,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(
-                      'images/truck.png',
-                      fit: BoxFit.cover,
-                      alignment: Alignment.center,
-                      errorBuilder: (_, _, _) {
-                        return Container(
-                          color: const Color(0xFFE8E8E8),
-                          child: const Icon(
-                            Icons.local_shipping,
-                            size: 90,
-                            color: Colors.grey,
-                          ),
-                        );
-                      },
-                    ),
-
-                    Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.black.withOpacity(0.45),
-                            Colors.transparent,
-                            Colors.black.withOpacity(0.18),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    Positioned(
-                      top: MediaQuery.of(context).padding.top - 12,
-                      left: 16,
-                      child: GestureDetector(
-                        onTap: () => Navigator.maybePop(context),
-                        child: Container(
-                          width: 36,
-                          height: 36,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.25),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.25),
-                                blurRadius: 4,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          child: const Icon(
-                            Icons.chevron_left,
-                            size: 26,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      top: MediaQuery.of(context).padding.top - 6,
-                      left: 60,
-                      right: 60,
-                      child: const Text(
-                        'Product Details',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-
-                    const Positioned(
-                      right: 16,
-                      bottom: 35,
-                      child: CircleAvatar(
-                        radius: 17,
-                        backgroundColor: Colors.white,
-                        child: Icon(
-                          Icons.ios_share_outlined,
-                          color: AppColors.headingColor,
-                          size: 18,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Transform.translate(
-                offset: const Offset(
-                  0,
-                  -20,
-                ), // pulls the sheet up over the banner
-                child: Container(
-                  width: double.infinity,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(28),
-                      topRight: Radius.circular(28),
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _productTitle(),
-                      const Divider(color: Color(0xFFEEEEEE), height: 0.5),
-                      _productTabs(),
-                      _keyHighlights(),
-                      _productSpecifications(),
-                      const TestDriveForm(),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

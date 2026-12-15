@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Centralized colors used across the Crayon assessment app.
 class AppColors {
   AppColors._();
 
