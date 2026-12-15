@@ -1,79 +1,71 @@
-# Crayon Test Assessment
+# Crayon Flutter Assessment
 
-## About the Project
+## Project Overview
 
 This project was developed as part of the Flutter Developer assessment for Crayon Infotech.
 
-The app allows users to browse commercial vehicles, check their details and specifications, and book a test drive by filling out a simple form.
+The application provides a simple vehicle browsing and test drive booking flow. It consists of three main screens:
 
-## What You Need
+1. **Vehicle List Screen** – Displays the available vehicles.
+2. **Product Details Screen** – Displays vehicle information, highlights, specifications and the test drive booking form.
+3. **Preview Screen** – Displays the submitted booking details along with the current device location.
 
-Before running the project, make sure you have the following installed:
+## Features
+
+- Browse available vehicles.
+- View vehicle details, highlights and specifications.
+- Test drive booking form.
+- Name, email and phone number validation.
+- Phone number restricted to 10 digits.
+- Select a future date, excluding Saturdays and Sundays.
+- Upload JPG or PNG images (maximum 5 MB).
+- Retrieve current latitude and longitude using device location.
+- Preview submitted booking information.
+
+## Requirements
 
 - Flutter SDK
 - Dart SDK
 - Android Studio or VS Code
-- Android SDK
-- An Android device or emulator
+- Android device or emulator
 
-## Getting Started
+## How to Run
 
-Follow these steps to run the project locally:
-
-1. Extract the source code ZIP file.
-2. Open the project folder in Android Studio or VS Code.
+1. Extract the source code ZIP.
+2. Open the project in Android Studio or VS Code.
 3. Open the terminal in the project directory.
-4. Run the following command to download the required packages:
+4. Install dependencies:
 
 ```bash
 flutter pub get
 ```
 
 5. Connect an Android device or start an emulator.
-6. Check whether Flutter detects your device:
-
-```bash
-flutter devices
-```
-
-7. Run the application:
+6. Run the application:
 
 ```bash
 flutter run
 ```
 
-## Generating the Android APK
+## Generate Release APK
 
-To create a release version of the application, run:
+Run the following command:
 
 ```bash
 flutter build apk --release
 ```
 
-Once the build is complete, you can find the APK at:
+The generated APK will be available at:
 
-```text
-build/app/outputs/flutter-apk/app-release.apk
-```
+`build/app/outputs/flutter-apk/app-release.apk`
 
-## Features
+## Location Permission
 
-The application includes the following:
+The application requires location permission to retrieve the device's current latitude and longitude during form submission.
 
-- Browse available commercial vehicles.
-- View vehicle details, highlights and specifications.
-- Fill out the test drive booking form.
-- Validate name, email and phone number.
-- Restrict phone number input to 10 digits.
-- Select a future date, excluding Saturdays and Sundays.
-- Attach JPG or PNG images (up to 5 MB).
-- Retrieve the device's current location.
-- Capture latitude and longitude.
-- Display the submitted information on a preview screen.
+Please enable device location services and grant the required permission when prompted. A physical Android device is recommended for testing GPS functionality.
 
 ## Project Structure
-
-The code is organized into separate folders to keep the screens, models, services and reusable widgets easy to manage.
 
 ```text
 lib/
@@ -84,22 +76,13 @@ lib/
 ├── service/
 │   └── location_service.dart
 ├── screens/
+│   ├── vehicle_list_screen.dart
 │   ├── product_details_screen.dart
 │   └── preview_screen.dart
 └── widgets/
     └── test_drive_form.dart
 ```
 
-## Location Permission
+---
 
-The app needs access to the device's location to capture the current latitude and longitude when submitting a test drive request.
-
-When prompted, allow location access and make sure the device's location service is enabled.
-
-If the location cannot be retrieved, the app should display an appropriate error message.
-
-## A Few Things to Make Sure
-
-- Make sure location services are enabled when testing the booking flow.
-- Grant the required location permission.
-- A physical Android device is recommended for testing GPS functionality.
+**Developed as part of the Crayon Infotech Flutter Developer Assessment.**
